@@ -1,0 +1,207 @@
+
+// VARIABLES
+
+$primary-color: #0f172a;        // background
+$secondary-color: #020617;      // header/footer
+$accent-color: cyan;            // highlight color
+$font-stack: 'Arial', sans-serif;  // font
+$padding-default: 20px; 
+$gap-default: 20px; 
+$border-radius: 10px;
+
+// TYPE VARIABELS
+$font-size-base: 16px;           // number + unit
+$line-height-base: 1.5;          // number
+$show-borders: true;             // boolean
+
+// NAMESPACE EXAMPLES
+.font-main {
+  font-family: $font-stack;
+}
+.bg-main {
+  background: $primary-color;
+}
+.m-default {
+  margin: $padding-default;
+}
+
+
+// BASE STYLES
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  @extend .bg-main;
+  color: white;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+
+  header {
+    background: $secondary-color;
+    padding: $padding-default;
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      ul {
+        display: flex;
+        gap: $gap-default;
+        list-style: none;
+
+        li {
+          a {
+            color: white;
+            text-decoration: none;
+
+            &:hover {
+              color: $accent-color;
+            }
+
+          
+          }
+        }
+      }
+    }
+  }
+
+  main {
+    display: grid;
+    gap: $gap-default * 2;
+    padding: $gap-default * 2;
+
+    section {
+      border: 2px solid $accent-color;
+      padding: $gap-default * 1.5;
+      border-radius: $border-radius;
+
+      header {
+        h2 {
+          margin-bottom: $padding-default / 2;
+          font-size: $font-size-base * 1.5;
+        }
+      }
+
+      article {
+        p {
+          margin-bottom: $gap-default / 2;
+        }
+
+        &:last-child {
+          border-top: 1px solid $accent-color;
+        }
+      }
+    }
+
+    #projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: $gap-default;
+
+      article {
+        background: lighten($secondary-color, 5%);
+        padding: $padding-default;
+        border-radius: $border-radius;
+        text-align: center;
+
+        &:hover {
+          transform: scale(1.05);
+          transition: 0.3s;
+        }
+      }
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: $gap-default / 2;
+      max-width: 400px;
+
+      input,
+      textarea {
+        padding: $padding-default / 2;
+        border: none;
+        border-radius: $border-radius / 2;
+      }
+
+      button {
+        padding: $padding-default / 2;
+        background: $accent-color;
+        border: none;
+        cursor: pointer;
+
+        &:hover {
+          background: darken($accent-color, 10%);
+        }
+      }
+    }
+  }
+
+  footer {
+    text-align: center;
+    padding: $padding-default;
+    background: $secondary-color;
+  }
+}
+
+
+// OPERATIONS
+
+section {
+  width: calc(100% - $gap-default * 4);
+}
+
+
+// MEDIA QUERY
+
+@media (max-width: 768px) {
+  body {
+    main {
+      padding: $gap-default;
+      gap: $gap-default;
+
+      #projects {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    nav ul {
+      flex-direction: column;
+      gap: $gap-default / 2;
+    }
+  }
+}
+
+
+// LOOP EXAMPLES
+
+@for $i from 1 through 3 {
+  .project-color-#{$i} {
+    background-color: lighten($accent-color, $i * 10%);
+  }
+}
+
+@each $section in home, about, projects, skills, contact {
+  ##{$section} {
+    border-radius: $border-radius / 2;
+  }
+}
+
+
+// CONDITIONAL EXAMPLE
+
+@if $show-borders {
+  body {
+    border: 1px solid $accent-color;
+  }
+} @else {
+  body {
+    border: none;
+  }
+}
